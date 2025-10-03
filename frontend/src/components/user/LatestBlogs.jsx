@@ -48,7 +48,8 @@ export default function LatestBlogs() {
   }
 
   return (
-    <div>
+    <div className="min-h-screen bg-gray-50 p-8 flex justify-center">
+      <div className="w-full max-w-6xl bg-white rounded-xl shadow-md p-6">
       <h1 className="text-3xl font-bold mb-6 tracking-tight text-chart-2">
         Latest Blogs
       </h1>
@@ -139,6 +140,7 @@ export default function LatestBlogs() {
           ))}
         </div>
       )}
+    </div>
     </div>
   );
 }

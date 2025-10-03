@@ -29,10 +29,10 @@ export default function Navbar({children}) {
     <header className="flex justify-between items-center h-16 border-b border-border px-6 bg-chart-2/80 backdrop-blur-md sticky top-0 z-50">
       {/* Brand */}
       <Link
-        to="/"
+        to="/explore"
         className="text-xl font-bold text-primary-foreground hover:opacity-80 transition no-underline"
       >
-        MyBlog
+        Nexus Pages
       </Link>
       <div className="">{children}</div> {/* This is where <Input /> will show */}
        
@@ -106,7 +106,7 @@ export default function Navbar({children}) {
 
         {/* New Blog button */}
         <Link
-          to="/creatblog"
+          to="/dashboard/newblog"
           className="inline-flex items-center gap-2 px-4 py-2 bg-chart-3 text-primary-foreground rounded-lg shadow hover:bg-primary/80 transition no-underline"
         >
           <Plus className="h-4 w-4" /> New Blog
