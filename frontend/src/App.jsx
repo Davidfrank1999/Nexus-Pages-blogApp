@@ -16,6 +16,8 @@ import ExplorePage from "./pages/ReaderView/ExplorePage";
 import TestSidebar from "./pages/testSidebar";
 import TextEditor from "./components/editor/TextEditor";
 import BlogReadView from "./pages/ReaderView/BlogReadView";
+import DashboardLayout from "./components/layouts/DashboardLayout";
+import LatestBlogs from "./components/user/LatestBlogs";
 
 function App() {
   const { user, loading } = useAuth();
@@ -69,7 +71,19 @@ function App() {
           <Route element={<PrivateRoute />}>
             
           </Route>
-          <Route path="/dashboard" element={<DashboardPage />} />
+          <Route
+            path="/dashboard"
+            element={<DashboardLayout breadcrumb={{ parent: "Home", parentLink: "/", current: "Dashboard" }} />}
+          >
+            {/* Default child page (when visiting /dashboard) */}
+            <Route index element={<LatestBlogs />} />
+
+            {/* Nested route at /dashboard/latest */}
+            <Route path="latest" element={<LatestBlogs />} />
+            <Route path="newBlog" element={<TextEditor />} />
+          </Route>
+
+
             <Route path="/creatblog" element={<CreateBlog />} />
             <Route path="/blogs/:slug" element={<UserBlogView />} />
 

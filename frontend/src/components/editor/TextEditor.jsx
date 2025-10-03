@@ -9,7 +9,7 @@ import { Input } from "../ui/input";
 import { Badge } from "../ui/badge";
 
 
-export default function NotionEditor({initialData, blogId}) {
+export default function TextEditor({initialData, blogId}) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [title, setTitle] = useState(initialData?.title || "");
   const [excerpt, setExcerpt] = useState(initialData?.excerpt || "");
@@ -61,42 +61,82 @@ export default function NotionEditor({initialData, blogId}) {
 
   return (
     <div className="min-h-screen bg-gray-50 p-8 flex justify-center">
-      <div className="w-full max-w-3xl bg-white rounded-xl shadow-md p-6">
-        {/* Title */}
-        <div className="mb-4">
-          <Input placeholder="Blog Title" value={title} onChange={e => setTitle(e.target.value)} />
-          <Input placeholder="excerpt" value={excerpt} onChange={e => setExcerpt(e.target.value)} />
-          {/* Tag Input */}
-            <div>
-              <Input
-                placeholder="Add a tag and press Enter"
-                onKeyDown={e => {
-                  if (e.key === "Enter") {
-                    const newTag = e.currentTarget.value.trim().toLowerCase();
-                    if (newTag && !tags.includes(newTag)) { // ✅ prevent duplicates
-                      setTags([...tags, newTag]);
-                    }
-                    e.currentTarget.value = "";
-                    e.preventDefault();
-                  }
-                }}
-              />
+      <div className="w-full max-w-6xl bg-white rounded-xl shadow-md p-6">
 
-              <div className="flex flex-wrap gap-2 mt-2">
-                {tags.map((tag, index) => (
-                  <Badge 
-                    key={index} 
-                    variant="secondary" 
-                    className="cursor-pointer"
-                    onClick={() => setTags(tags.filter((_, i) => i !== index))} // remove tag
-                  >
-                    {tag} ✕
-                  </Badge>
-                ))}
-              </div>
-            </div>
-
+        <div className="mb-8 space-y-6">
+        {/* Excerpt */}
+        <div>
+          <label className="block text-sm font-medium text-gray-700 mb-1">
+            Excerpt
+          </label>
+          <Input 
+            placeholder="Write a short summary..." 
+            value={excerpt} 
+            onChange={e => setExcerpt(e.target.value)} 
+            className="border-gray-300 focus:ring-2 focus:ring-indigo-500"
+          />
         </div>
+
+        {/* Tags */}
+        <div>
+          <label className="block text-sm font-medium text-gray-700 mb-1">
+            Tags
+          </label>
+          <Input
+            placeholder="Add a tag and press Enter"
+            onKeyDown={e => {
+              if (e.key === "Enter") {
+                const newTag = e.currentTarget.value.trim().toLowerCase();
+                if (newTag && !tags.includes(newTag)) {
+                  setTags([...tags, newTag]);
+                }
+                e.currentTarget.value = "";
+                e.preventDefault();
+              }
+            }}
+            className="border-gray-300 focus:ring-2 focus:ring-indigo-500"
+          />
+
+          {/* Tag badges */}
+          <div className="flex flex-wrap gap-2 mt-2">
+            {tags.map((tag, index) => (
+              <Badge 
+                key={index} 
+                variant="secondary" 
+                className="cursor-pointer px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 hover:bg-indigo-200 transition"
+                onClick={() => setTags(tags.filter((_, i) => i !== index))}
+              >
+                {tag} ✕
+              </Badge>
+            ))}
+          </div>
+        </div>
+
+        {/* Blog Title */}
+        <div className="pt-6 text-center">
+          <input
+            type="text"
+            placeholder="Your Blog Title..."
+            value={title}
+            onChange={e => setTitle(e.target.value)}
+            className="
+              w-full 
+              bg-transparent 
+              text-4xl font-bold text-center 
+              border-none 
+              shadow-none 
+              focus:outline-none 
+              focus:bg-gray-100 
+              placeholder-gray-400
+              rounded-2xl
+            "
+          />
+        </div>
+
+
+      </div>
+
+
 
         <EditorProvider editor={ editor }  blogId={blogId} title={title} setTitle={setTitle} excerpt={excerpt} setExcerpt={setExcerpt} tags={tags} setTags={setTags}>
           {/*  <ToolbarDemo editor={editor} /> */} {/* @TODO: this was replaced, remove after testing */}

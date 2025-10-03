@@ -3,8 +3,9 @@ import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/components/ui/s
 import Navbar from "@/components/Navbar"
 import Footer from "@/components/Footer"
 import BreadcrumbNav from "@/components/BreadcrumbNav"
+import { Outlet } from "react-router-dom"
 
-export default function DashboardLayout({ children, breadcrumb }) {
+export default function DashboardLayout({ breadcrumb }) {
   return (
     <SidebarProvider>
       <AppSidebar />
@@ -25,11 +26,7 @@ export default function DashboardLayout({ children, breadcrumb }) {
         )}
 
         {/* Main Content */}
-        <main className="flex-1 px-6 py-10 container mx-auto max-w-6xl">
-          <div className="bg-card/80 backdrop-blur-lg border border-border rounded-2xl shadow-lg p-8 transition hover:shadow-xl">
-            {children}
-          </div>
-        </main>
+        <Outlet />
 
         {/* Footer */}
         <Footer />
