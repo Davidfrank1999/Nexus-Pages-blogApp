@@ -41,7 +41,7 @@ export const updateBlog = async (id, data, file) => {
 
 // 🔹 Delete blog
 export const deleteBlog = async (id) => {
-  const res = await api.delete(`/blogs/${id}`);
+  const res = await api.delete(`/blogs/deleteBlog/${id}`);
   return res.data;
 };
 

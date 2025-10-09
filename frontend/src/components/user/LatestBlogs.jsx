@@ -1,7 +1,10 @@
-// src/components/blogs/LatestBlogs.jsx
 import { useEffect, useState } from "react";
-import { getBlogs } from "@/services/blogServices";
+import { getBlogs, deleteBlog } from "@/services/blogServices";
 import AdBanner from "@/components/ads/AdBanner";
+import blogAltImg from "../../assets/cat_doughing_explosion.jpg";
+import { Link } from "react-router-dom";
+import { Trash2 } from "lucide-react";
+import BlogMenuBtn from "./BlogMenuBtn";
 
 export default function LatestBlogs() {
   const [posts, setPosts] = useState([]);
@@ -9,6 +12,7 @@ export default function LatestBlogs() {
   const [tagFilter, setTagFilter] = useState("all");
   const [search, setSearch] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
+  const [deletingId, setDeletingId] = useState(null);
 
   // 🔹 Debounce search input
   useEffect(() => {
@@ -25,7 +29,6 @@ export default function LatestBlogs() {
           tag: tagFilter !== "all" ? tagFilter : undefined,
           search: debouncedSearch || undefined,
         });
-
         setPosts(Array.isArray(res.data) ? res.data : []);
       } catch (err) {
         console.error("❌ Failed to fetch blogs", err);
@@ -39,6 +42,22 @@ export default function LatestBlogs() {
   // 🔹 Collect unique tags
   const tags = Array.from(new Set((posts || []).flatMap((p) => p.tags || [])));
 
+  // 🔹 Delete blog handler
+  const handleDelete = async (id) => {
+    if (!window.confirm("Are you sure you want to delete this blog?")) return;
+
+    try {
+      setDeletingId(id);
+      await deleteBlog(id);
+      setPosts((prev) => prev.filter((p) => p._id !== id));
+    } catch (err) {
+      console.error("❌ Failed to delete blog", err);
+      alert("Failed to delete blog. Please try again.");
+    } finally {
+      setDeletingId(null);
+    }
+  };
+
   if (loading) {
     return (
       <div className="flex justify-center items-center h-64 text-muted-foreground">
@@ -48,99 +67,117 @@ export default function LatestBlogs() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 p-8 flex justify-center">
-      <div className="w-full max-w-6xl bg-white rounded-xl shadow-md p-6">
-      <h1 className="text-3xl font-bold mb-6 tracking-tight text-chart-2">
-        Latest Blogs
-      </h1>
+    <div className="min-h-screen bg-gray-50 py-10 px-4 sm:px-6 lg:px-8 flex justify-center">
+      <div className="w-full max-w-7xl">
+        <h1 className="text-4xl font-bold mb-8 tracking-tight text-chart-2 text-center">
+          Latest Blogs
+        </h1>
 
-      {/* 🔹 Filters */}
-      <div className="flex flex-col sm:flex-row gap-3 mb-6">
-        <input
-          type="search"
-          placeholder="Search blogs..."
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          className="px-3 py-2 border rounded w-full sm:w-1/2"
-        />
-        <select
-          value={tagFilter}
-          onChange={(e) => setTagFilter(e.target.value)}
-          className="px-3 py-2 border rounded w-full sm:w-1/4"
-        >
-          <option value="all">All Tags</option>
-          {tags.map((t) => (
-            <option key={t} value={t}>
-              {t}
-            </option>
-          ))}
-        </select>
-      </div>
-
-      {/* 🔹 Top Ad Banner */}
-      <div className="mb-6">
-        <AdBanner slot="top-banner" />
-      </div>
-
-      {posts.length === 0 ? (
-        <p className="text-muted-foreground">No blogs found. Try another search.</p>
-      ) : (
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          {posts.map((post, i) => (
-            <div key={post._id} className="flex flex-col gap-6">
-              <article className="bg-card rounded-xl shadow-sm hover:shadow-lg transition overflow-hidden group border border-border">
-                <img
-                  src={
-                    post.image
-                      ? `${import.meta.env.VITE_API_URL}${post.image}`
-                      : "https://source.unsplash.com/600x400/?blog"
-                  }
-                  alt={post.title}
-                  className="w-full h-48 object-cover"
-                />
-                <div className="p-6">
-                  <h2 className="text-xl font-semibold line-clamp-1">
-                    {post.title}
-                  </h2>
-                  <p className="text-muted-foreground mt-2 line-clamp-2">
-                    {post.excerpt}
-                  </p>
-
-                  {/* 🔹 Tags */}
-                  {post.tags?.length > 0 && (
-                    <div className="mt-2 flex gap-2 flex-wrap">
-                      {post.tags.map((t) => (
-                        <span
-                          key={t}
-                          className="text-xs bg-gray-100 px-2 py-1 rounded"
-                        >
-                          #{t}
-                        </span>
-                      ))}
-                    </div>
-                  )}
-
-                  {/* 🔹 Like count */}
-                  <div className="mt-3 text-sm text-gray-600 flex items-center gap-2">
-                    👍 {post.likes?.length || 0} Likes
-                  </div>
-
-                  <a
-                    href={`/blogs/${post.slug}`}
-                    className="mt-4 inline-block px-4 py-2 bg-chart-3 text-white rounded hover:bg-chart-4 transition"
-                  >
-                    Read More →
-                  </a>
-                </div>
-              </article>
-
-              {/* 🔹 Ad after every 2 blogs */}
-              {(i + 1) % 2 === 0 && <AdBanner slot={`banner-${i}`} />}
-            </div>
-          ))}
+        {/* 🔹 Filters */}
+        <div className="flex flex-col sm:flex-row gap-4 mb-8 justify-center items-center">
+          <input
+            type="search"
+            placeholder="Search blogs..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            className="px-4 py-2 border border-gray-300 rounded-lg w-full sm:w-1/2 focus:ring-2 focus:ring-chart-3 focus:outline-none transition"
+          />
+          <select
+            value={tagFilter}
+            onChange={(e) => setTagFilter(e.target.value)}
+            className="px-4 py-2 border border-gray-300 rounded-lg w-full sm:w-1/4 focus:ring-2 focus:ring-chart-3 focus:outline-none transition"
+          >
+            <option value="all">All Tags</option>
+            {tags.map((t) => (
+              <option key={t} value={t}>
+                {t}
+              </option>
+            ))}
+          </select>
         </div>
-      )}
-    </div>
+
+        {/* 🔹 Top Ad Banner */}
+        <div className="mb-8">
+          <AdBanner slot="top-banner" />
+        </div>
+
+        {/* 🔹 Blog Cards */}
+        {posts.length === 0 ? (
+          <p className="text-center text-muted-foreground text-lg">
+            No blogs found. Try another search.
+          </p>
+        ) : (
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {posts.map((post, i) => (
+              <div key={post._id} className="flex flex-col gap-4 relative group">
+
+                {/* 🔹 Delete Button */}
+  
+                <BlogMenuBtn
+                post={post}
+                onEdit={(id) => console.log("Edit blog:", id)}
+                onDelete={handleDelete}
+                onTogglePublish={(id) => console.log("Toggle publish:", id)}
+                deletingId={deletingId}
+                />
+
+
+                {/* 🔹 Entire card clickable */}
+                <Link
+                  to={`/blogRead/${post._id}`}
+                  className="no-underline group"
+                >
+                  <article className="bg-white rounded-xl shadow-md hover:shadow-xl transition overflow-hidden border border-gray-200">
+                    <img
+                      src={
+                        post.image
+                          ? `${import.meta.env.VITE_API_URL}${post.image}`
+                          : blogAltImg
+                      }
+                      alt={post.title}
+                      className="w-full h-52 object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
+                    <div className="p-5 flex flex-col justify-between h-full">
+                      <div>
+                        <h2 className="text-xl font-semibold line-clamp-1 mb-2 text-gray-900">
+                          {post.title}
+                        </h2>
+                        <p className="text-gray-600 text-sm line-clamp-2 mb-3">
+                          {post.excerpt}
+                        </p>
+
+                        {/* 🔹 Tags */}
+                        {post.tags?.length > 0 && (
+                          <div className="flex flex-wrap gap-2">
+                            {post.tags.map((t) => (
+                              <span
+                                key={t}
+                                className="text-xs bg-chart-3/20 text-chart-3 px-2 py-1 rounded-full font-medium"
+                              >
+                                #{t}
+                              </span>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+
+                      {/* 🔹 Bottom info */}
+                      <div className="mt-4 flex justify-between items-center">
+                        <span className="text-sm text-gray-500">
+                          👍 {post.likes?.length || 0} Likes
+                        </span>
+                      </div>
+                    </div>
+                  </article>
+                </Link>
+
+                {/* 🔹 Ad after every 2 blogs */}
+                {(i + 1) % 2 === 0 && <AdBanner slot={`banner-${i}`} />}
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
     </div>
   );
 }

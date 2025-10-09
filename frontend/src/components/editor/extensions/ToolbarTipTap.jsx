@@ -43,11 +43,12 @@ export default function ToolbarTipTap() {
         <Button variant="outline" data-style="ghost">Format</Button>
       </ToolbarGroup>
 
-      <Space />
 
-      <ToolbarGroup>
-        <Button variant="outline" data-style="primary">Save</Button>
-      </ToolbarGroup>
+
+
+
+
+
     </Toolbar>
   )
 }

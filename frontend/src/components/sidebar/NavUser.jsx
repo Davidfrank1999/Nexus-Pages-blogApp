@@ -30,8 +30,13 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar"
 
+import { useAuth } from "../context/AuthContext";
+import { useNavigate } from "react-router-dom"
+
 export function NavUser({user}) {
   const { isMobile } = useSidebar()
+  const { logout } = useAuth();
+
 
   return (
     <SidebarMenu className="m-0 p-0">
@@ -94,8 +99,8 @@ export function NavUser({user}) {
               </DropdownMenuItem>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
-            <DropdownMenuItem>
-              <LogOut />
+            <DropdownMenuItem onClick={() => logout()} className="flex items-center gap-2">
+              <LogOut /> {/* Your icon component */}
               Log out
             </DropdownMenuItem>
           </DropdownMenuContent>

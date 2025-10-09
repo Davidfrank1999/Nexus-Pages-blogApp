@@ -8,6 +8,23 @@ import { Car } from 'lucide-react'
 import BlogsDisplay from '@/components/BlogsDisplay.jsx'
 import Footer from '@/components/Footer.jsx'
 
+const popularTopics = [
+  "🌱 Sustainable Agriculture",
+  "🧬 Genetics & Bioinformatics",
+  "💻 Data Science & Programming",
+  "🧪 Microbiology Research",
+  "🌍 Environmental Science",
+  "🌾 Soil Health & Fertility",
+  "🍅 Horticulture & Crop Science",
+  "🧫 Molecular Biology Techniques",
+  "🦠 Microbial Ecology",
+  "📊 Statistical Analysis in Biology",
+  "🧪 Plant Pathology",
+  "🌳 Agroforestry & Permaculture",
+  "🔬 Genomics & Proteomics",
+  "💧 Water & Irrigation Management",
+  "🌡️ Climate Change & Agriculture"
+];
 function ExplorePage() {
   return (
     <>
@@ -15,9 +32,18 @@ function ExplorePage() {
     {/* Hero */}
     <Hero/>
     {/* Popular Category */}   
-    <section className='flex overflow-x-auto h-50'>
-      <Card className='flex-shrink-0 h-7 m-8 p-10 w-52 text-center'>Popular Category</Card>
-      <Card className='flex-shrink-0 h-7 m-8 p-10 w-52 text-center'>Popular Category</Card>
+    <section 
+      className='flex overflow-x-auto gap-4 p-4'
+      style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+    >
+      {popularTopics.map((topic, index) => (
+        <Card
+          key={index}
+          className='flex-shrink-0 h-24 p-4 w-52 text-center flex items-center justify-center'
+         >
+          {topic}
+        </Card>
+      ))}
     </section>
     {/* blog suggestions */}   
     <BlogsDisplay/>

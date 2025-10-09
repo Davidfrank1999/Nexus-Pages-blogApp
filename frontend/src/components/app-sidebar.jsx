@@ -24,6 +24,7 @@ import {
   SidebarFooter,
   SidebarHeader,
   SidebarRail,
+  SidebarTrigger,
 } from "@/components/ui/sidebar"
 
 // This is sample data.
@@ -163,6 +164,7 @@ export function AppSidebar({
     <Sidebar collapsible="icon" {...props} className="m-0 p-0">
       <SidebarHeader>
         <TeamSwitcher teams={data.teams} />
+        <SidebarTrigger className="ml-auto"/>
       </SidebarHeader>
       <SidebarContent>
         <NavMain items={data.navMain} />

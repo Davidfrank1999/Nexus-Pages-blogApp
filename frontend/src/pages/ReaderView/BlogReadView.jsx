@@ -114,8 +114,7 @@ function BlogReadView() {
 
   return (
     <>
-      {/* Top Navbar */}
-      <Navbar />
+      
 
       <SidebarProvider defaultOpen={true}>
         <div className="flex min-h-screen">
@@ -143,6 +142,9 @@ function BlogReadView() {
 
           {/* Main content area */}
           <SidebarInset className="flex-1 ml-0 md:ml-64 p-6 transition-all duration-300 overflow-y-auto min-h-screen">
+             {/* Top Navbar */}
+              <Navbar />
+              
              {blog && (
                 <>
                   <h1 className="text-4xl font-bold mb-4">{blog.title}</h1>

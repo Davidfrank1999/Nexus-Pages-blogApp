@@ -8,11 +8,11 @@ import { Outlet } from "react-router-dom"
 export default function DashboardLayout({ breadcrumb }) {
   return (
     <SidebarProvider>
-      <AppSidebar />
+      <AppSidebar children={<SidebarTrigger />} />
 
       <SidebarInset className="bg-gradient-to-br from-background via-secondary/20 to-accent/10 text-foreground min-h-screen flex flex-col">
         {/* Navbar */}
-        <Navbar children={<SidebarTrigger />}/>
+        <Navbar/>
 
         {/* Breadcrumb */}
         {breadcrumb && (

@@ -47,22 +47,18 @@ export default function UserBlogView() {
 
   if (loading)
     return (
-      <DashboardLayout>
+
         <div className="h-64 flex items-center justify-center">Loading...</div>
-      </DashboardLayout>
+
     );
 
   if (!blog)
     return (
-      <DashboardLayout>
         <p className="text-red-500">Blog not found</p>
-      </DashboardLayout>
     );
 
   return (
-    <DashboardLayout
-      breadcrumb={{ parent: "Dashboard", parentLink: "/dashboard", current: blog.title }}
-    >
+    <>
       {/* 🔹 Ad above blog */}
       <div className="mb-6">
         <AdBanner slot="above-blog" />
@@ -119,6 +115,6 @@ export default function UserBlogView() {
       <div className="mt-6">
         <AdBanner slot="below-blog" />
       </div>
-    </DashboardLayout>
+      </>
   );
 }

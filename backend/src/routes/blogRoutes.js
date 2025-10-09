@@ -56,7 +56,7 @@ blogRoutes.post("/createBlog",verifyToken, upload.single("image"), createBlog);
 
 blogRoutes.put("/:id",verifyToken, upload.single("image"), updateBlog);
 
-blogRoutes.delete("/:id",verifyToken, deleteBlog);
+blogRoutes.delete("/deleteBlog/:id",verifyToken, deleteBlog);
 
 blogRoutes.patch("/:id/visibility", verifyToken, toggleBlogVisibility);
 
